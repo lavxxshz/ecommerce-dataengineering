@@ -1,0 +1,72 @@
+version: 2
+
+sources:
+  - name: staging
+    database: ecommerce
+    schema: staging
+    tables:
+      - name: customers
+      - name: products
+      - name: orders
+      - name: order_items
+      - name: payments
+      - name: shipments
+
+models:
+  - name: stg_customers
+    description: "Staging view for customers"
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier"
+        tests:
+          - unique
+          - not_null
+      - name: email
+        description: "Customer email address"
+      - name: signup_date
+        tests:
+          - not_null
+
+  - name: stg_products
+    description: "Staging view for products"
+    columns:
+      - name: product_id
+        description: "Unique product identifier"
+        tests:
+          - unique
+          - not_null
+      - name: price
+        tests:
+          - not_null
+      - name: cost
+        tests:
+          - not_null
+
+  - name: stg_orders
+    description: "Staging view for orders"
+    columns:
+      - name: order_id
+        description: "Unique order identifier"
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+
+  - name: stg_order_items
+    description: "Staging view for order items"
+    columns:
+      - name: order_item_id
+        tests:
+          - unique
+          - not_null
+      - name: quantity
+        tests:
+          - not_null
+      - name: unit_price
+        tests:
+          - not_null

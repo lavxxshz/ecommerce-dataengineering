@@ -1,0 +1,13 @@
+ecommerce_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: ecommerce_user
+      password: change_me_secure_password
+      port: 5432
+      dbname: ecommerce
+      schema: analytics
+      threads: 4
+      keepalives_idle: 0
